@@ -34,8 +34,8 @@ This repository contains **official developer resources** for the ConvesioPay AP
 
 | API | Description | Spec |
 |-----|-------------|------|
-| **Checkout API** | Full payment integration — accept cards, wallets, and alternative payment methods | [Docs](https://docs.convesiopay.com/convesiopay-payment-checkout-integration-api) · [`checkout/openapi.json`](./checkout/openapi.json) |
-| **Payment Links API** | No-code payment collection — generate shareable payment links instantly | *Coming soon* |
+| **Checkout API** | Full payment integration — accept cards, wallets, and alternative payment methods | [Docs](https://docs.convesiopay.com/convesiopay-payment-checkout-integration-api) · [`checkout/openapi_spec.json`](./checkout/openapi_spec.json) |
+| **Payment Links API** | No-code payment collection — generate shareable payment links instantly | [Docs](https://docs.convesiopay.com/convesiopay-payment-links-integration-api) |
 
 ---
 
@@ -63,7 +63,7 @@ examples, and interactive try-it console — is available at:
 Import the spec directly into your tool of choice using the raw URL:
 
 ```
-https://raw.githubusercontent.com/convesiopay/openapi/main/checkout/openapi.json
+https://raw.githubusercontent.com/Convesio-Inc/convesiopay/refs/heads/main/checkout/openapi_spec.json
 ```
 
 ---
@@ -84,7 +84,7 @@ Drop the raw spec URL into your Cursor project context, or reference it directly
 
 ```
 Use the ConvesioPay OpenAPI spec at:
-https://raw.githubusercontent.com/convesiopay/openapi/main/checkout/openapi.json
+https://raw.githubusercontent.com/Convesio-Inc/convesiopay/refs/heads/main/checkout/openapi_spec.json
 ```
 
 Cursor, Claude, GitHub Copilot, and other AI tools will use the spec to generate accurate integration code against our API.
@@ -93,7 +93,7 @@ Cursor, Claude, GitHub Copilot, and other AI tools will use the spec to generate
 
 ```bash
 npx @openapitools/openapi-generator-cli generate \
-  -i https://raw.githubusercontent.com/convesiopay/openapi/main/checkout/openapi.json \
+  -i https://raw.githubusercontent.com/Convesio-Inc/convesiopay/refs/heads/main/checkout/openapi_spec.json \
   -g typescript-axios \
   -o ./convesiopay-client
 ```
