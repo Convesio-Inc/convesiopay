@@ -1,0 +1,3990 @@
+{
+  "info": {
+    "_postman_id": "4d0efdbc-e01c-8157-8ddd-5dda810ecb1e",
+    "name": "ConvesioPay Checkout API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "id": "7891e152-9d8b-862b-8cb7-3726a23e15a5",
+      "name": "Connect an Integration",
+      "request": {
+        "name": "Connect an Integration",
+        "description": {
+          "content": "All integration credentials (ie secret key and API key…required for the Checkout API) can be generated, viewed, and destroyed in the Advanced Settings section of the dashboard. You can get the API key from the [API Key](https://convesiopay.com/advanced-settings/api-key) page and generate a Secret Key from the [Connected Integrations](https://convesiopay.com/advanced-settings/connected-integrations) page. However, it is recommended to utilize the Connect/Disconnect endpoints in your integration to securely generate these credentials on behalf of the merchant with 1 click. You will need to collect some details about the merchant, along with predetermined information about your integration, to assemble a server side request to ConvesioPay to properly create the Connected Integration details for you and have your integration display the generated credentials.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>Secret keys should only be displayed once upon generation, stored securely where necessary in your integration, and not be displayed again.</p>\n</Callout>\n\nThis endpoint does not make any assumptions to create or render any UI for you to facilitate the collection the required data. However, here are a few example screenshots of how you might present a form to collect and securely submit the data to ConvesioPay to create the necessary Connected Integration details in our system.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"info\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>Please include an option for ConvesioPay support to make use of an <code class=\"slate-code\">adminClientKey</code> as an alternative to the merchant's account password.</p>\n</Callout>\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/47f272c2-ee10-4a37-a353-5260f239a528.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"667px\",\"height\":\"468px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/107e54ca-2dd9-4052-be15-f204f1505ff2.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"667px\",\"height\":\"470px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/6861de07-5357-4f6b-ad31-8dffdb4153db.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"668px\",\"height\":\"272px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\nConnection requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>This endpoint requires you to collect and submit the merchant's ConvesioPay account email and password in the form of Basic Authentication. Never store merchant ConvesioPay account credentials in your integration. Don’t expose these values in the frontend of your application. Connect integration requests must be made server side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `integrationName`\n    \n*   `domain`\n    \n*   `webhooks`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>NOTE - This endpoint will return a unique, per domain <code class=\"slate-code\">integrationName</code> string in the response body that is generated for you from the provided <code class=\"slate-code\">integrationName</code> and <code class=\"slate-code\">domain</code> values. You will need this value in order to successfully list or update integration level payment methods in your integration (you can also find this value as the name of the integration on the <a href=\"https://convesiopay.com/advanced-settings/connected-integrations\" target=\"_blank\">Connected Integrations</a> page of the dashboard in Advanced Settings). If the correct string is not provided, the customer will be able to use all globally enabled payment methods in ConvesioPay for the merchant.</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "integrations",
+            "connect"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integrationName\": \"string\",\n  \"domain\": \"https://test.com\",\n  \"webhooks\": [\n    {\n      \"url\": \"https://test.com/payment-status\",\n      \"eventTypes\": [\n        \"payment\",\n        \"paymentMethods\"\n      ]\n    }\n  ],\n  \"integrationPartnerId\": \"1234567890987654321\",\n  \"merchantApiKey\": \"012a-345b-678c-910d-012e-345f\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{basicAuthUsername}}"
+            },
+            {
+              "key": "password",
+              "value": "{{basicAuthPassword}}"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "a25f0ff3-afab-885e-8be1-0e34518e17d3",
+          "name": "Integration connected successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "integrations",
+                "connect"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationName\": \"string\",\n  \"domain\": \"https://test.com\",\n  \"webhooks\": [\n    {\n      \"url\": \"https://test.com/payment-status\",\n      \"eventTypes\": [\n        \"payment\",\n        \"paymentMethods\"\n      ]\n    }\n  ],\n  \"integrationPartnerId\": \"1234567890987654321\",\n  \"merchantApiKey\": \"012a-345b-678c-910d-012e-345f\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"integrationName\": \"string-test.com\",\n  \"apiKey\": \"012a-345b-678c-910d-012e-345f\",\n  \"secretKey\": \"AH123456789aBCDefGH0987654321123456789aBCDefGH0987654321123456789aBCDefGH0987654321123456789aBCDefGH0987654321U\",\n  \"webhooks\": [\n    {\n      \"name\": \"string-test.com\",\n      \"signatureKey\": \"123456789aBCDefGH0987654321\",\n      \"notificationUrl\": \"https://test.com/payment-status\",\n      \"eventTypes\": [\n        \"payment\",\n        \"paymentMethods\"\n      ]\n    }\n  ]\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "2ed6cfe0-0ed0-82ac-8d6f-a6bbdba0ad04",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "integrations",
+                "connect"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationName\": \"string\",\n  \"domain\": \"https://test.com\",\n  \"webhooks\": [\n    {\n      \"url\": \"https://test.com/payment-status\",\n      \"eventTypes\": [\n        \"payment\",\n        \"paymentMethods\"\n      ]\n    }\n  ],\n  \"integrationPartnerId\": \"1234567890987654321\",\n  \"merchantApiKey\": \"012a-345b-678c-910d-012e-345f\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"status\": 401,\n  \"body\": {\n    \"message\": \"No ConvesioPay account found\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "ff09ac71-9e83-829a-894c-75b5f962d2f1",
+          "name": "Integration already connected error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "integrations",
+                "connect"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationName\": \"string\",\n  \"domain\": \"https://test.com\",\n  \"webhooks\": [\n    {\n      \"url\": \"https://test.com/payment-status\",\n      \"eventTypes\": [\n        \"payment\",\n        \"paymentMethods\"\n      ]\n    }\n  ],\n  \"integrationPartnerId\": \"1234567890987654321\",\n  \"merchantApiKey\": \"012a-345b-678c-910d-012e-345f\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"status\": 409,\n  \"body\": {\n    \"message\": \"This site has already been connected to this integration. Credentials are only shown once and can't be retrieved again. If you believe the integration state was mismanaged, please log in and delete the existing connection before attempting to reconnect\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "8d0ae24f-c7c0-8ac6-8e7a-ff1a9802182e",
+      "name": "Disconnect an Integration",
+      "request": {
+        "name": "Disconnect an Integration",
+        "description": {
+          "content": "All integration credentials (ie secret key and API key…required for the Checkout API) can be generated, viewed, and destroyed in the Advanced Settings section of the dashboard. You can get the API key from the [API Key](https://convesiopay.com/advanced-settings/api-key) page and generate a Secret Key from the [Connected Integrations](https://convesiopay.com/advanced-settings/connected-integrations) page. However, it is recommended to utilize the Connect/Disconnect endpoints in your integration to securely generate or destroy these credentials on behalf of the merchant with 1 click.\n\nThis endpoint does not make any assumptions to create or render any UI for you to facilitate the disconnecting of your integration. However, here are a few example screenshots of how you might present an option in your integration to securely destroy the previously created Connected Integration credentials in ConvesioPay.\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/df5dfa47-83c3-43f2-8aa8-8ae125a777b2.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"677px\",\"height\":\"278px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/732e44d0-c912-48d8-babb-e5c423d45ad5.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"677px\",\"height\":\"413px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\nDisconnect requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "integrations",
+            "disconnect"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "21afbbe7-672e-8967-8bdf-62b458805c73",
+          "name": "Integration disconnected successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "integrations",
+                "disconnect"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "73d26809-f26b-8aab-8381-615c0d6a2d7f",
+          "name": "Authentication error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "integrations",
+                "disconnect"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"status\": 401,\n  \"body\": {\n    \"message\": \"Invalid authentication token\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "eff70a9a-10f3-8535-8160-9d73c9feddf4",
+      "name": "List Integration Payment Methods",
+      "request": {
+        "name": "List Integration Payment Methods",
+        "description": {
+          "content": "You can easily filter payment methods that are available at the integration level by simply passing your integration name as a query parameter. This can be useful if you want to be able to show the merchant or customer what payment methods customers can use to checkout with on an internal integration page (outside of the Checkout Component). And more importantly, you can give the your integration the power to update which of those payment methods are available from within your integration.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"info\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>To take advantage of this feature properly, be sure to pass the optional <code class=\"slate-code\">integration</code> query string parameter. The value should be equal to the Connected Integration name. If you used the <a href=\"689a53c1fa672f8c7cf51e19/689b92cadd190b3ba859a9f1\" target=\"\">Connect Integration API</a>, this would be the generated <code class=\"slate-code\">integrationName</code> string returned in the Connect API response. This same value can be passed into the config object when you create the component to filter payment methods available for this integration specifically (you can also find this value as the name of the integration on the <a href=\"https://convesiopay.com/advanced-settings/connected-integrations\" target=\"_blank\">Connected Integrations</a> page of the dashboard in Advanced Settings). If the correct name is not provided, the customer will be able to use all globally enabled payment methods in ConvesioPay for the merchant.</p>\n</Callout>\n\nPayment Method list requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. Payment Method list requests must be made server side, do not attempt to list a payment method client side.</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payment-methods"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "description": {
+                "content": "The name of your ConvesioPay integration",
+                "type": "text/plain"
+              },
+              "key": "integration",
+              "value": "{INTEGRATION_NAME}"
+            }
+          ],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "3d665c0c-43fc-8983-8d4c-7b3faac3c56a",
+          "name": "Payment methods listed successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payment-methods"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The name of your ConvesioPay integration",
+                    "type": "text/plain"
+                  },
+                  "key": "integration",
+                  "value": "{INTEGRATION_NAME}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"paymentMethods\": [\n    {\n      \"brands\": [\n        \"mc\",\n        \"visa\",\n        \"discover\",\n        \"amex\"\n      ],\n      \"name\": \"Credit Card\",\n      \"type\": \"scheme\"\n    },\n    {\n      \"brands\": [\n        \"amex\",\n        \"discover\",\n        \"mc\",\n        \"visa\"\n      ],\n      \"configuration\": {\n        \"merchantId\": \"1234567890\",\n        \"merchantName\": \"My Biz Inc.\"\n      },\n      \"name\": \"Apple Pay\",\n      \"type\": \"applepay\"\n    }\n  ],\n  \"integrations\": {\n    \"btcpay\": {\n      \"enabled\": false\n    }\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "c6cc4b6a-d8fe-884f-8d8c-0235c904923e",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payment-methods"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The name of your ConvesioPay integration",
+                    "type": "text/plain"
+                  },
+                  "key": "integration",
+                  "value": "{INTEGRATION_NAME}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "dea16fea-09f3-8935-8f49-3ba703001f52",
+      "name": "Update Integration Payment Methods",
+      "request": {
+        "name": "Update Integration Payment Methods",
+        "description": {
+          "content": "It is possible to programmatically allow your integration to update which globally enabled payment methods are available from within your integration. Use the Secret Key associated with your integration in the API request to able to disable or re-enable any payment method at the integration level.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"info\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>To take advantage of this feature properly, be sure to pass the optional <code class=\"slate-code\">integration</code> query string parameter. The value should be equal to the Connected Integration name. If you used the <a href=\"689a53c1fa672f8c7cf51e19/689b92cadd190b3ba859a9f1\" target=\"\">Connect Integration API</a>, this would be the generated <code class=\"slate-code\">integrationName</code> string returned in the Connect API response. This same value can be passed into the config object when you create the component to filter payment methods available for this integration specifically (you can also find this value as the name of the integration on the <a href=\"https://convesiopay.com/advanced-settings/connected-integrations\" target=\"_blank\">Connected Integrations</a> page of the dashboard in Advanced Settings). If the correct name is not provided, the customer will be able to use all globally enabled payment methods in ConvesioPay for the merchant.</p>\n</Callout>\n\nPayment Method update requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. Payment Method update requests must be made server side, do not attempt to update a payment method client side.</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payment-methods"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PATCH",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"card\": false,\n  \"applePay\": false,\n  \"btcPay\": false\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "5eb59539-618f-8d8a-8404-2e7403c01f89",
+          "name": "Integration level payment methods successfully updated",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payment-methods"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"card\": false,\n  \"applePay\": false,\n  \"btcPay\": false\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "37591c1c-02e4-8d98-84f0-4f811b18b33a",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payment-methods"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"card\": false,\n  \"applePay\": false,\n  \"btcPay\": false\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "bad92a69-4d19-8d43-8acc-e089b668033e",
+      "name": "Create BTCPay Session",
+      "request": {
+        "name": "Create BTCPay Session",
+        "description": {
+          "content": "Creates an BTCPay session that allows the customer to initiate a tokenized payment intent that represents the payment details the customer provided along with some information about their origin. After creating the session server-side, you will want to create the BTCPay payment intent with the session object returned from the BTCPay session response. These 2 steps are considered setup methods that should be called promptly after mounting the component if you want to offer BTCPay and must be called before the customer interacts with the component.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"info\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>In order to take BTCPay payments in your integration, you will need enable the BTCPay Server integration on the <a href=\"https://convesiopay.com/integrations/btcpay\" target=\"_blank\">Integrations</a> page and then enable it as a payment method on the Checkout API <a href=\"https://convesiopay.com/advanced-settings/payment-methods\" target=\"_blank\">Payment Methods</a> page in the dashboard in Advanced Settings.</p>\n</Callout>\n\nBTCPay session requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. BTCPay session requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `integration`\n    \n*   `returnUrl`\n    \n*   `orderNumber`\n    \n*   `amount`\n    \n*   `currency`\n    \n*   `email`\n    \n*   `name`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "create-session"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "2896b6c8-3bf5-8218-8e7a-fe15d6a3801e",
+          "name": "Session created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "create-session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"session\": \"01a234b567c89d98\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "2f620286-390c-882f-8865-b9259821992b",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "create-session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "dc164bc8-bcad-846c-810b-21eb4ec33f15",
+      "name": "Create a Payment",
+      "request": {
+        "name": "Create a Payment",
+        "description": {
+          "content": "Creates a new payment with the `token` (tokenized payment method) collected from one of your customers via the checkout component.\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nFor **Credit Card** or **BTCPay** payments: the following properties are required:\n\n*   `integration`\n    \n*   `returnUrl`\n    \n*   `paymentToken`\n    \n*   `orderNumber`\n    \n*   `amount`\n    \n*   `currency`\n    \n*   `email`\n    \n*   `name`\n    \n\nFor accelerated payment methods like **ApplePay** or **GooglePay**: `name`, `email`, `billingAddress`, and `shippingAddress` are provided via the accelerated payment method integration itself and are not required in the payment request…and only the following properties are required:\n\n*   `integration`\n    \n*   `returnUrl`\n    \n*   `paymentToken`\n    \n*   `orderNumber`\n    \n*   `amount`\n    \n*   `currency`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"paymentToken\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "f0fcbe59-c360-8512-897b-2112bc1e53fb",
+          "name": "Payment created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"paymentToken\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"993617895215577D\",\n  \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n  \"status\": \"Pending\",\n  \"actionRequired\": {\n    \"type\": \"redirect\",\n    \"redirectUrl\": \"https://convesiopay.com/verify-customer/1234567890987654321\"\n  },\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"currency\": \"USD\",\n  \"customerId\": \"1a234b567c89d\",\n  \"email\": \"jsmith@test.com\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"name\": \"John Smith\",\n  \"manualPaymentCapture\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"paymentMethodDetails\": {\n    \"type\": \"card\",\n    \"brand\": \"visa\",\n    \"lastFour\": \"0000\",\n    \"expirationDate\": \"03/2030\"\n  },\n  \"reason\": \"Insufficient funds\",\n  \"frmMessage\": {}\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "fad4cfcc-c997-8d97-8a26-8fd021e273e1",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"paymentToken\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Missing paymentToken property.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "1c17b2f7-6f65-84a0-85a9-1f77bc753282",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"paymentToken\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "8e868ede-b29b-89cb-83e0-abe96f97be97",
+      "name": "Create a Payment Link",
+      "request": {
+        "name": "Create a Payment Link",
+        "description": {
+          "content": "Payment Links can be used to take payments without requiring a website or other integration. Get started selling products or services without a single line of code or integrate them into your marketing emails, sales processes, CRMs.\n\nYou can quickly and easily create, copy, and paste a link anywhere or optionally enable them to be automatically emailed to your customer upon creation.\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/2306bec5-9a8b-4546-b0b9-588cca1ca11d-67084a40bd7bc9b280dc3c39.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"379px\",\"height\":\"595px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\nYou can customize the look and feel of a Payment Link by uploading your logo and specifying your brand colors on the [Payment Link Branding](https://convesiopay.com/advanced-settings/payment-link-branding) page of the dashboard in Advanced Settings.\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/6864ccf2-3595-4948-abfb-10bd370bdb79-67084a40bd7bc9b280dc3c39.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"679px\",\"height\":\"693px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `amount`\n    \n*   `currency`\n    \n*   `email`\n    \n*   `name`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "link"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 100,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"invoiceNumber\": \"Example-003\",\n  \"dueDate\": \"2024-09-30T00:00:00Z\",\n  \"terms\": \"Net 30 (due in 30 days)\",\n  \"sendInvoice\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "6d67acfe-c8d2-8ccc-89ef-2d7332b7cdc4",
+          "name": "Payment created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "link"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"invoiceNumber\": \"Example-003\",\n  \"dueDate\": \"2024-09-30T00:00:00Z\",\n  \"terms\": \"Net 30 (due in 30 days)\",\n  \"sendInvoice\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"link\": \"https://dev.convesiopay.com/payment-links/1234567890987654321\",\n  \"linkId\": \"1234567890987654321\",\n  \"message\": \"Payment link successfully created.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "946a86dd-44f8-8e37-809f-dd229e2921e3",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "link"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"invoiceNumber\": \"Example-003\",\n  \"dueDate\": \"2024-09-30T00:00:00Z\",\n  \"terms\": \"Net 30 (due in 30 days)\",\n  \"sendInvoice\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Missing paymentToken property.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "b64c1982-f00e-8837-85b5-89f545385fa3",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "link"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"invoiceNumber\": \"Example-003\",\n  \"dueDate\": \"2024-09-30T00:00:00Z\",\n  \"terms\": \"Net 30 (due in 30 days)\",\n  \"sendInvoice\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "d1c50d9c-c674-8e65-8f3f-942f880f3c8f",
+      "name": "List Payments",
+      "request": {
+        "name": "List Payments",
+        "description": {
+          "content": "Retrieves a list of payments taken by the account and integration making the request. New payments or changes to payments might take several seconds to appear.\n\nThe maximum results per page is 100.\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            "list"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "description": {
+                "content": "The start of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment. Defaults to the current time minus one year.",
+                "type": "text/plain"
+              },
+              "key": "from",
+              "value": "2024-10-23T00:00.00Z"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The end of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment.",
+                "type": "text/plain"
+              },
+              "key": "to",
+              "value": "2024-12-23T00:00.00Z"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "Payment status filter. Possible values are Pending, Succeeded, Failed, Blocked, Refunded, Cancelled, or Disputed.",
+                "type": "text/plain"
+              },
+              "key": "status",
+              "value": "Succeeded"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "Payment amount in minor units",
+                "type": "text/plain"
+              },
+              "key": "amount",
+              "value": "1000"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "3 character ISO currency code",
+                "type": "text/plain"
+              },
+              "key": "currency",
+              "value": "USD"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The id(s) of the payment. Multiple payment ids can be supported by separating them with a comma (ie ?id=1234,5678)",
+                "type": "text/plain"
+              },
+              "key": "id",
+              "value": "993617895215577D"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The invoice number reference provided in the payment request",
+                "type": "text/plain"
+              },
+              "key": "invoiceNumber",
+              "value": "string"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The payment reference provided in the payment request",
+                "type": "text/plain"
+              },
+              "key": "orderNumber",
+              "value": "string"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The email of the customer",
+                "type": "text/plain"
+              },
+              "key": "email",
+              "value": "jsmith@test.com"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The name of the customer",
+                "type": "text/plain"
+              },
+              "key": "name",
+              "value": "John Smith"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The maximum number of payments returned per page. The default value is 100, this is also the maximum value allowed. If the value provided is greater than 100 it will be ignored.",
+                "type": "text/plain"
+              },
+              "key": "pageSize",
+              "value": "100"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The requested page number of payments to retrieve. The default value is 1.",
+                "type": "text/plain"
+              },
+              "key": "pageNumber",
+              "value": "1"
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to list ALL payments instead of being limited to payments made via the Connected Integration.",
+                "type": "text/plain"
+              },
+              "key": "crossIntegrationPayments",
+              "value": ""
+            },
+            {
+              "disabled": true,
+              "description": {
+                "content": "The dispute status of the payment. Possible values are: Undefended, Submitted, Pending, Won, Lost",
+                "type": "text/plain"
+              },
+              "key": "disputeDetailsStatus",
+              "value": "Undefended"
+            }
+          ],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "c01e9c5e-4639-8065-8bcb-d6c9c400420e",
+          "name": "Payments listed successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "list"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The start of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment. Defaults to the current time minus one year.",
+                    "type": "text/plain"
+                  },
+                  "key": "from",
+                  "value": "2024-10-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The end of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment.",
+                    "type": "text/plain"
+                  },
+                  "key": "to",
+                  "value": "2024-12-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment status filter. Possible values are Pending, Succeeded, Failed, Blocked, Refunded, Cancelled, or Disputed.",
+                    "type": "text/plain"
+                  },
+                  "key": "status",
+                  "value": "Succeeded"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment amount in minor units",
+                    "type": "text/plain"
+                  },
+                  "key": "amount",
+                  "value": "1000"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "3 character ISO currency code",
+                    "type": "text/plain"
+                  },
+                  "key": "currency",
+                  "value": "USD"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The id(s) of the payment. Multiple payment ids can be supported by separating them with a comma (ie ?id=1234,5678)",
+                    "type": "text/plain"
+                  },
+                  "key": "id",
+                  "value": "993617895215577D"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The invoice number reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "invoiceNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The payment reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "orderNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The email of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "email",
+                  "value": "jsmith@test.com"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The name of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "name",
+                  "value": "John Smith"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The maximum number of payments returned per page. The default value is 100, this is also the maximum value allowed. If the value provided is greater than 100 it will be ignored.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageSize",
+                  "value": "100"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The requested page number of payments to retrieve. The default value is 1.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to list ALL payments instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The dispute status of the payment. Possible values are: Undefended, Submitted, Pending, Won, Lost",
+                    "type": "text/plain"
+                  },
+                  "key": "disputeDetailsStatus",
+                  "value": "Undefended"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"payments\": [\n    {\n      \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n      \"status\": \"Succeeded\",\n      \"orderNumber\": \"string\",\n      \"amount\": 1000,\n      \"integration\": \"string\",\n      \"returnUrl\": \"string\",\n      \"currency\": \"USD\",\n      \"customerId\": \"1a234b567c89d\",\n      \"email\": \"jsmith@test.com\",\n      \"phone\": {\n        \"number\": \"123456789\",\n        \"countryCode\": \"+1\"\n      },\n      \"name\": \"John Smith\",\n      \"billingAddress\": {\n        \"houseNumberOrName\": \"5647\",\n        \"street\": \"Cypress Hill Ave.\",\n        \"city\": \"Middlefield\",\n        \"stateOrProvince\": \"CA\",\n        \"postalCode\": \"94303\",\n        \"country\": \"US\"\n      },\n      \"shippingAddress\": {\n        \"houseNumberOrName\": \"5647\",\n        \"street\": \"Cypress Hill Ave.\",\n        \"city\": \"Middlefield\",\n        \"stateOrProvince\": \"CA\",\n        \"postalCode\": \"94303\",\n        \"country\": \"US\"\n      },\n      \"lineItems\": [\n        {\n          \"description\": \"Rock Fountain\",\n          \"quantity\": 1,\n          \"amountIncludingTax\": 250\n        },\n        {\n          \"description\": \"Fountain Pump\",\n          \"quantity\": 1,\n          \"amountIncludingTax\": 250\n        },\n        {\n          \"description\": \"Concrete for fountain installation\",\n          \"quantity\": 5,\n          \"amountIncludingTax\": 100\n        }\n      ],\n      \"paymentMethodDetails\": {\n        \"type\": \"card\",\n        \"brand\": \"visa\",\n        \"lastFour\": \"0000\",\n        \"cardHolderName\": \"John Smith\"\n      },\n      \"disputeDetails\": {\n        \"cardNumberLastFour\": \"1234\",\n        \"disputedOn\": \"2026-04-10T12:41:20.566Z\",\n        \"respondBy\": \"2026-05-20T12:40:58.000Z\",\n        \"status\": \"Undefended\",\n        \"needsResponse\": false\n      }\n    }\n  ],\n  \"pagination\": {\n    \"total\": 1,\n    \"pageSize\": 100,\n    \"pageNumber\": 1,\n    \"pages\": 1\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "e6f3f725-1a44-85d1-8849-25ba3f1e3311",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "list"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The start of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment. Defaults to the current time minus one year.",
+                    "type": "text/plain"
+                  },
+                  "key": "from",
+                  "value": "2024-10-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The end of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment.",
+                    "type": "text/plain"
+                  },
+                  "key": "to",
+                  "value": "2024-12-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment status filter. Possible values are Pending, Succeeded, Failed, Blocked, Refunded, Cancelled, or Disputed.",
+                    "type": "text/plain"
+                  },
+                  "key": "status",
+                  "value": "Succeeded"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment amount in minor units",
+                    "type": "text/plain"
+                  },
+                  "key": "amount",
+                  "value": "1000"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "3 character ISO currency code",
+                    "type": "text/plain"
+                  },
+                  "key": "currency",
+                  "value": "USD"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The id(s) of the payment. Multiple payment ids can be supported by separating them with a comma (ie ?id=1234,5678)",
+                    "type": "text/plain"
+                  },
+                  "key": "id",
+                  "value": "993617895215577D"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The invoice number reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "invoiceNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The payment reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "orderNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The email of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "email",
+                  "value": "jsmith@test.com"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The name of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "name",
+                  "value": "John Smith"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The maximum number of payments returned per page. The default value is 100, this is also the maximum value allowed. If the value provided is greater than 100 it will be ignored.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageSize",
+                  "value": "100"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The requested page number of payments to retrieve. The default value is 1.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to list ALL payments instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The dispute status of the payment. Possible values are: Undefended, Submitted, Pending, Won, Lost",
+                    "type": "text/plain"
+                  },
+                  "key": "disputeDetailsStatus",
+                  "value": "Undefended"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Invalid request\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "cf880e12-1ae2-860e-87e0-7685d248d595",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "list"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The start of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment. Defaults to the current time minus one year.",
+                    "type": "text/plain"
+                  },
+                  "key": "from",
+                  "value": "2024-10-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The end of the time range to retrieve payments for, in RFC 3339 format. The range is determined using the createdAt field for each payment.",
+                    "type": "text/plain"
+                  },
+                  "key": "to",
+                  "value": "2024-12-23T00:00.00Z"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment status filter. Possible values are Pending, Succeeded, Failed, Blocked, Refunded, Cancelled, or Disputed.",
+                    "type": "text/plain"
+                  },
+                  "key": "status",
+                  "value": "Succeeded"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Payment amount in minor units",
+                    "type": "text/plain"
+                  },
+                  "key": "amount",
+                  "value": "1000"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "3 character ISO currency code",
+                    "type": "text/plain"
+                  },
+                  "key": "currency",
+                  "value": "USD"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The id(s) of the payment. Multiple payment ids can be supported by separating them with a comma (ie ?id=1234,5678)",
+                    "type": "text/plain"
+                  },
+                  "key": "id",
+                  "value": "993617895215577D"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The invoice number reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "invoiceNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The payment reference provided in the payment request",
+                    "type": "text/plain"
+                  },
+                  "key": "orderNumber",
+                  "value": "string"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The email of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "email",
+                  "value": "jsmith@test.com"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The name of the customer",
+                    "type": "text/plain"
+                  },
+                  "key": "name",
+                  "value": "John Smith"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The maximum number of payments returned per page. The default value is 100, this is also the maximum value allowed. If the value provided is greater than 100 it will be ignored.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageSize",
+                  "value": "100"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The requested page number of payments to retrieve. The default value is 1.",
+                    "type": "text/plain"
+                  },
+                  "key": "pageNumber",
+                  "value": "1"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to list ALL payments instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "The dispute status of the payment. Possible values are: Undefended, Submitted, Pending, Won, Lost",
+                    "type": "text/plain"
+                  },
+                  "key": "disputeDetailsStatus",
+                  "value": "Undefended"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "5d1ff8ce-4c94-8117-8c9b-bbd1e2f4c6c9",
+      "name": "Get a Single Payment",
+      "request": {
+        "name": "Get a Single Payment",
+        "description": {
+          "content": "Retrieves details for a single payment.\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following path parameters are required to use this endpoint:\n\n*   `paymentId`",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            ":PAYMENT_ID"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "description": {
+                "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to retrieve details for ANY payment instead of being limited to payments made via the Connected Integration.",
+                "type": "text/plain"
+              },
+              "key": "crossIntegrationPayments",
+              "value": ""
+            }
+          ],
+          "variable": [
+            {
+              "type": "any",
+              "value": "993617895215577D",
+              "key": "PAYMENT_ID",
+              "disabled": false,
+              "description": {
+                "content": "(Required) The id of the authorized payment",
+                "type": "text/plain"
+              }
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "GET",
+        "body": {},
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "1eb9ae28-a2ee-8ba8-811c-f2bddab8bba9",
+          "name": "Payment retrieved successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to retrieve details for ANY payment instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"993617895215577D\",\n  \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n  \"status\": \"Succeeded\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"currency\": \"USD\",\n  \"customerId\": \"1a234b567c89d\",\n  \"email\": \"jsmith@test.com\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"paymentMethodDetails\": {\n    \"type\": \"card\",\n    \"brand\": \"visa\",\n    \"lastFour\": \"0000\",\n    \"cardHolderName\": \"John Smith\"\n  },\n  \"disputeDetails\": {\n    \"cardNumberLastFour\": \"1234\",\n    \"disputedOn\": \"2026-04-10T12:41:20.566Z\",\n    \"respondBy\": \"2026-05-20T12:40:58.000Z\",\n    \"status\": \"Undefended\",\n    \"needsResponse\": false\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "11ec74ca-4384-8b0a-85ff-afc99d509a63",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to retrieve details for ANY payment instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "4f630847-29ce-8af3-8081-c39ab0a7a1b1",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "This parameter requires special permission scopes and is not generally available. If permissible, this will allow you to retrieve details for ANY payment instead of being limited to payments made via the Connected Integration.",
+                    "type": "text/plain"
+                  },
+                  "key": "crossIntegrationPayments",
+                  "value": ""
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {}
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Invalid payment ID\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "8e811aac-0641-89a9-83fc-3121149bf91c",
+      "name": "Refund a Payment",
+      "request": {
+        "name": "Refund a Payment",
+        "description": {
+          "content": "Refunds a payment with the corresponding `paymentId` (either partially or in full). Refunds can only be made on payments that have `Succeeded`. The funds must have been captured and not only authorized. ConvesioPay auto-captures funds for successfully authorized payments by default but merchants can change this behavior in the [Checkout Settings](https://convesiopay.com/advanced-settings/checkout-settings).\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following path parameters are required to use this endpoint:\n\n*   `paymentId`\n    \n\nThe following properties are required in the request body to use this endpoint:\n\n*   `currency`\n    \n*   `amount`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            ":PAYMENT_ID",
+            "refund"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "993617895215577D",
+              "key": "PAYMENT_ID",
+              "disabled": false,
+              "description": {
+                "content": "(Required) The id of the authorized payment to capture",
+                "type": "text/plain"
+              }
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "6f7e9ad5-b244-894f-86e7-0fa6a793d44a",
+          "name": "Payment refunded successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "refund"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"123GHEW3LH3333\",\n  \"originalPaymentId\": \"993617895215577D\",\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "0060ef3f-0349-8732-8cb9-f9031d374c50",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "refund"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Invalid refund amount.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "6bea70ea-dbd9-8b65-8bbe-4bed5a5c9375",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "refund"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "4cd2793e-74b3-89ad-8eed-d1110ffd3147",
+      "name": "Manually Capture Payment",
+      "request": {
+        "name": "Manually Capture Payment",
+        "description": {
+          "content": "Manually captures a payment with the corresponding `paymentId`. Capture requests can only be made for payments that have a `Pending` status. The funds must have been previously authorized but not yet captured. ConvesioPay auto-captures funds for successfully authrorized payments by default but merchants can change this behavior in the [Checkout Settings](https://convesiopay.com/advanced-settings/checkout-settings).\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following path parameters are required to use this endpoint:\n\n*   `paymentId`\n    \n\nThe following properties are required in the request body to use this endpoint:\n\n*   `currency`\n    \n*   `amount`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            ":PAYMENT_ID",
+            "capture"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "993617895215577D",
+              "key": "PAYMENT_ID",
+              "disabled": false,
+              "description": {
+                "content": "(Required) The id of the authorized payment to capture",
+                "type": "text/plain"
+              }
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "f019296b-2687-8629-8f6a-d2e7579676af",
+          "name": "Payment captured successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "capture"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"123GHEW3LH3333\",\n  \"originalPaymentId\": \"993617895215577D\",\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "508af1ba-b1a1-86d8-8297-dfa98405b287",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "capture"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Invalid capture request.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "ac4f319a-8da2-8522-8155-6c081baf5c1b",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "capture"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to capture",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\",\n  \"amount\": 1000\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "b612a176-4af0-80b7-816a-d3f59a659178",
+      "name": "Cancel a Payment",
+      "request": {
+        "name": "Cancel a Payment",
+        "description": {
+          "content": "Cancels a payment with the corresponding `paymentId`. Only payments that have a `Pending` status can be cancelled. The funds must have been previously authorized but not yet captured. ConvesioPay auto-captures funds for successfully authrorized payments by default but merchants can change this behavior in the [Checkout Settings](https://convesiopay.com/advanced-settings/checkout-settings).\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.hkj</p>\n</Callout>\n\nThe following path parameters are required to use this endpoint:\n\n*   `paymentId`",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            ":PAYMENT_ID",
+            "cancel"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "993617895215577D",
+              "key": "PAYMENT_ID",
+              "disabled": false,
+              "description": {
+                "content": "(Required) The id of the authorized payment to cancel",
+                "type": "text/plain"
+              }
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cancellationReason\": \"requestedByCustomer\"\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "133a0778-5b2e-8083-8ccf-163ae31c22aa",
+          "name": "Payment cancelled successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "cancel"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to cancel",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancellationReason\": \"requestedByCustomer\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"123GHEW3LH3333\",\n  \"originalPaymentId\": \"993617895215577D\",\n  \"status\": \"received\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "68415450-4d9d-8318-8a0b-918f1610d79e",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "cancel"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to cancel",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancellationReason\": \"requestedByCustomer\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "1033d6ad-277f-8baf-8f41-0425622a5753",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                ":PAYMENT_ID",
+                "cancel"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The id of the authorized payment to cancel",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "993617895215577D",
+                  "key": "PAYMENT_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancellationReason\": \"requestedByCustomer\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "76baab42-0621-88fa-8515-1f27a7fc0d43",
+      "name": "Create an S2S Card Payment",
+      "request": {
+        "name": "Create an S2S Card Payment",
+        "description": {
+          "content": "Some integrators may desire to create direct S2S (or Server-to-Server) card payments on behalf of their merchants using the sensitive, raw card data their platform has already externally vaulted or otherwise collected via their own processes, requiring PCI compliance to handle card data securely. This method bypasses the need to present additional customer-facing checkout UI. It is ideal for automated, backend, or subscription-based billing systems.\n\nUnlike using the Checkout Component, where the customer securely enters their card details into the Component rendered on the merchant's site in order to create a secure payment token that can be used to make a payment later, S2S card payments allow the integration to directly submit the card data and keep the customer within their own (or the merchant's own) app or website UI entirely, offering a seamless user experience.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - S2S Payments are not generally available for everyone. This API requires explicit special permission. If you are interested in utilizing S2S Payments in your integration please contact support at <a href=\"mailto:pay@convesio.com\" target=\"\">pay@convesio.com</a>.</p>\n</Callout>\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `integration`\n    \n*   `returnUrl`\n    \n*   `origin`\n    \n*   `paymentMethod`\n    \n*   `orderNumber`\n    \n*   `amount`\n    \n*   `currency`\n    \n*   `email`\n    \n*   `name`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"info\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p>Though not strictly required, <code class=\"slate-code\">browserInfo</code> and <code class=\"slate-code\">ipAddress</code> are strongly recommended to promote higher authorization rates and better fraud prevention experience with the S2S payment flow.</p>\n</Callout>\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            "direct"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"origin\": \"shop.acme-retail.com\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"ipAddress\": \"123.12.12.123\",\n  \"browserInfo\": {\n    \"language\": \"en-US\",\n    \"timeZoneOffset\": 240,\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0\",\n    \"colorDepth\": 30,\n    \"javaEnabled\": false,\n    \"screenWidth\": 2560,\n    \"screenHeight\": 1440,\n    \"acceptHeader\": \"*/*\"\n  },\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "9bf8313b-d64a-84ff-8e7a-6fbb3c2ccf18",
+          "name": "Payment created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "direct"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"origin\": \"shop.acme-retail.com\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"ipAddress\": \"123.12.12.123\",\n  \"browserInfo\": {\n    \"language\": \"en-US\",\n    \"timeZoneOffset\": 240,\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0\",\n    \"colorDepth\": 30,\n    \"javaEnabled\": false,\n    \"screenWidth\": 2560,\n    \"screenHeight\": 1440,\n    \"acceptHeader\": \"*/*\"\n  },\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"993617895215577D\",\n  \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n  \"status\": \"Pending\",\n  \"actionRequired\": {\n    \"type\": \"redirect\",\n    \"redirectUrl\": \"https://convesiopay.com/verify-customer/1234567890987654321\"\n  },\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"currency\": \"USD\",\n  \"customerId\": \"1a234b567c89d\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"manualPaymentCapture\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"paymentMethodDetails\": {\n    \"type\": \"card\",\n    \"brand\": \"visa\",\n    \"lastFour\": \"0000\",\n    \"expirationDate\": \"03/2030\"\n  },\n  \"reason\": \"Insufficient funds\",\n  \"frmMessage\": {}\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "392789c9-2bc0-8910-8f26-cf46d8c2f8bf",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "direct"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"origin\": \"shop.acme-retail.com\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"phone\": {\n    \"number\": \"123456789\",\n    \"countryCode\": \"+1\"\n  },\n  \"captureMethod\": \"automatic\",\n  \"storePaymentMethod\": false,\n  \"ipAddress\": \"123.12.12.123\",\n  \"browserInfo\": {\n    \"language\": \"en-US\",\n    \"timeZoneOffset\": 240,\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0\",\n    \"colorDepth\": 30,\n    \"javaEnabled\": false,\n    \"screenWidth\": 2560,\n    \"screenHeight\": 1440,\n    \"acceptHeader\": \"*/*\"\n  },\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"threeDSData\": {\n    \"cavv\": \"AAABBBCCC...\",\n    \"eci\": \"05\",\n    \"xid\": \"f25084f0-5b16-4c0a-ae5d-b24808a95e4b\",\n    \"version\": \"2.2.0\",\n    \"authenticationStatus\": \"Y\"\n  },\n  \"frmMetadata\": {\n    \"orderChannel\": \"web\",\n    \"sessionId\": \"123456789\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "3c2eb3d9-7101-8a45-8348-6b1ecc7a77e7",
+      "name": "Add a Card On File",
+      "request": {
+        "name": "Add a Card On File",
+        "description": {
+          "content": "As an integrator making S2S payments, if you are required to store cards on file before creating an initial payment you will need to pre-authorize cards for future MIT payments (Merchant Intiated Transactions) while you have access to all the card details. Cards can be added on file and stored for future payments if you can include the CVC. ConvesioPay does not store CVCs long-term but it is required when adding the card on file with intent for MIT.\n\nWhen using this endpoint to create a card on file the payment method ID that was stored will be present in the payment webhook request, not in the payment response. The `storedPaymentMethodId` can then be used to create a [Card On File Payment](67eabc7de51618cdae647d0c/67eabcb3035bae2e339ba9b9).\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - S2S Payments are not generally available for everyone. This API requires explicit special permission. If you are interested in utilizing S2S Payments in your integration please contact support at <a href=\"mailto:pay@convesio.com\" target=\"_self\">pay@convesio.com</a>.</p>\n</Callout>\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `paymentMethod`\n    \n*   `integration`\n    \n*   `email`\n    \n*   `name`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            "direct",
+            "payment-method"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integration\": \"string\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  }\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "ff8b736b-3cb7-8bfa-81fc-219158a54b0e",
+          "name": "Payment created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "direct",
+                "payment-method"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"993617895215577D\",\n  \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n  \"status\": \"Pending\",\n  \"orderNumber\": \"string\",\n  \"amount\": 0,\n  \"integration\": \"string\",\n  \"currency\": \"USD\",\n  \"customerId\": \"1a234b567c89d\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"manualPaymentCapture\": false,\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"paymentMethodDetails\": {\n    \"type\": \"card\",\n    \"brand\": \"visa\",\n    \"lastFour\": \"0000\",\n    \"expirationDate\": \"03/2030\"\n  }\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "498b0741-827f-892c-8ac3-dba06a75c1a9",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "direct",
+                "payment-method"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Missing paymentToken property.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "9c772cba-a856-88b5-84ce-5555b69c2f41",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "direct",
+                "payment-method"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"paymentMethod\": {\n    \"number\": \"4000020000000000\",\n    \"cvc\": \"737\",\n    \"holderName\": \"John Smith\",\n    \"expiryMonth\": \"03\",\n    \"expiryYear\": \"30\"\n  },\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "c60e07dc-bb9f-8a65-853c-2875c37c949b",
+      "name": "Create a Card On File Payment",
+      "request": {
+        "name": "Create a Card On File Payment",
+        "description": {
+          "content": "Creates a new payment from a stored payment method collected and securely persisted at the request of one of your customers via the checkout component.\n\nPayment requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. All payment requests must be made server side, do not attempt to create a payment client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `integration`\n    \n*   `returnUrl`\n    \n*   `orderNumber`\n    \n*   `amount`\n    \n*   `currency`\n    \n*   `customer`\n    \n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Please note that all currency amount fields are in minor units (ie <code class=\"slate-code\">$9.49</code> would be expressed as <code class=\"slate-code\">949</code>). Also be aware that the minimum processable amount is 50 cents (ie <code class=\"slate-code\">50</code> in minor units).</p>\n</Callout>",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "payments",
+            "stored-card"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"customer\": {\n    \"id\": \"1a234b567c89d\",\n    \"storedPaymentMethodId\": \"A987B654321C\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"frmMetadata\": {\n    \"orderChannel\": \"MIT\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "7c4c1aba-bccc-85c1-897d-25f59f6b4720",
+          "name": "Payment created successfully",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "stored-card"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"customer\": {\n    \"id\": \"1a234b567c89d\",\n    \"storedPaymentMethodId\": \"A987B654321C\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"frmMetadata\": {\n    \"orderChannel\": \"MIT\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "json"
+            }
+          ],
+          "body": "{\n  \"id\": \"993617895215577D\",\n  \"createdAt\": \"2024-10-18T15:15:43.203Z\",\n  \"status\": \"Succeeded\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"currency\": \"USD\",\n  \"customerId\": \"1a234b567c89d\",\n  \"email\": \"jsmith@test.com\",\n  \"name\": \"John Smith\",\n  \"billingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"shippingAddress\": {\n    \"houseNumberOrName\": \"5647\",\n    \"street\": \"Cypress Hill Ave.\",\n    \"city\": \"Middlefield\",\n    \"stateOrProvince\": \"CA\",\n    \"postalCode\": \"94303\",\n    \"country\": \"US\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"paymentMethodDetails\": {\n    \"type\": \"card\",\n    \"brand\": \"visa\",\n    \"lastFour\": \"0000\",\n    \"expirationDate\": \"03/2030\"\n  },\n  \"reason\": \"Insufficient funds\",\n  \"frmMessage\": {}\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "text"
+        },
+        {
+          "id": "a6de8455-3544-82d9-80c2-4390532be49c",
+          "name": "Other errors",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "stored-card"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"customer\": {\n    \"id\": \"1a234b567c89d\",\n    \"storedPaymentMethodId\": \"A987B654321C\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"frmMetadata\": {\n    \"orderChannel\": \"MIT\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Missing paymentToken property.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "aa5d3b2c-f715-82f8-8bc7-c98639139ad9",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "payments",
+                "stored-card"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integration\": \"string\",\n  \"returnUrl\": \"string\",\n  \"orderNumber\": \"string\",\n  \"amount\": 1000,\n  \"currency\": \"USD\",\n  \"customer\": {\n    \"id\": \"1a234b567c89d\",\n    \"storedPaymentMethodId\": \"A987B654321C\"\n  },\n  \"lineItems\": [\n    {\n      \"description\": \"Rock Fountain\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Fountain Pump\",\n      \"quantity\": 1,\n      \"amountIncludingTax\": 250\n    },\n    {\n      \"description\": \"Concrete for fountain installation\",\n      \"quantity\": 5,\n      \"amountIncludingTax\": 100\n    }\n  ],\n  \"statementDescriptor\": \"ORDER_2121\",\n  \"frmMetadata\": {\n    \"orderChannel\": \"MIT\",\n    \"coverageRequest\": \"fraud\",\n    \"fulfillmentMethod\": \"delivery\",\n    \"totalShippingCost\": 240\n  }\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"error\": false,\n  \"message\": \"Unauthorized.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "d530c62f-9971-849f-88c4-4ba1a78e7e9f",
+      "name": "Update Cards on File",
+      "request": {
+        "name": "Update Cards on File",
+        "description": {
+          "content": "When integrating with the ConvesioPay Checkout API, there may be times where your customers need to manage their cards on file. This API endpoint provides a way for the integrator to generate a secure link to the ConvesioPay Card Manager on behalf of the customer. This creates a method for the customer to do the following during the life of the Card Manager session:\n\n*   Add new cards\n    \n*   Update existing cards\n    \n*   Delete existing cards\n    \n*   Set the default (used for recurring payments if a `storedPaymentMethodId` is not explicitly provided)\n    \n\nTo grant your customers access to the Card Manager, you simply need to pass the `customerId` in the API request and the customer will be emailed a secure link including a short-term session to manage their stored payment methods.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"warning\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">Note</strong> - Card Manager sessions are only valid for 15 minutes for the security of the customer. Also if more than 3 active sessions exist in a 15 minute period, additional requests will be denied.</p>\n</Callout>\n\nYou can customize the logo and brand colors for the Card Manager and the secure link email to be consistent with your integration branding in the dashboard on the [Card Manager Branding](https://convesiopay.com/advanced-settings/card-manager-branding) page in Advanced Settings.\n\n<Image url=\"https://d24lr4zqs1tgqh.cloudfront.net/c6b05741-e61b-4044-ba86-d25e826c5e6c.png\" alt=\"\" caption=\"\" attributes='{\"width\":\"684px\",\"height\":\"419px\",\"align\":\"left\",\"url\":\"\",\"target\":false}'/>\n\nCard Manager requests must be made server side and over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made without `https://` or proper authentication will fail.\n\n<Callout attributes='{\"isFitToPage\":true,\"dataType\":\"error\",\"style\":{\"width\":\"100%\",\"minWidth\":\"100%\"}}'>\n  <p><strong class=\"slate-bold\">NOTE</strong> - Secret keys must be stored securely. Don’t expose your secret key on a website or embed it in a mobile application. Customer Card Manager session requests must be made server side, do not attempt to request a link to the Card Manager client side.</p>\n</Callout>\n\nThe following properties are required to use this endpoint:\n\n*   `customerId`",
+          "type": "text/plain"
+        },
+        "url": {
+          "path": [
+            "customers",
+            ":CUSTOMER_ID",
+            "cards",
+            "session"
+          ],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [],
+          "variable": [
+            {
+              "type": "any",
+              "value": "1a234b567c89d",
+              "key": "CUSTOMER_ID",
+              "disabled": false,
+              "description": {
+                "content": "(Required) The ConvesioPay ID of the customer",
+                "type": "text/plain"
+              }
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "headerFamily": "json",
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "Authorization",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{secretKey}}",
+              "type": "string"
+            },
+            {
+              "key": "in",
+              "value": "header",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "928878aa-4380-8ea0-8399-11ad08852689",
+          "name": "Customer card manager link created",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "customers",
+                ":CUSTOMER_ID",
+                "cards",
+                "session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The ConvesioPay ID of the customer",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "1a234b567c89d",
+                  "key": "CUSTOMER_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Secure link generated and emailed to the customer. This session will be only be valid for 15 minutes.\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "c8b2890f-f4f8-87f7-8678-3fd7955ea8b6",
+          "name": "Authorization error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "customers",
+                ":CUSTOMER_ID",
+                "cards",
+                "session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The ConvesioPay ID of the customer",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "1a234b567c89d",
+                  "key": "CUSTOMER_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Invalid authentication token\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "3af7fa1f-5452-8e47-8ec1-27f6be10830a",
+          "name": "Customer not found error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "customers",
+                ":CUSTOMER_ID",
+                "cards",
+                "session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The ConvesioPay ID of the customer",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "1a234b567c89d",
+                  "key": "CUSTOMER_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Customer not found\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "id": "70e85af4-7581-8adf-85bd-9572c0686c99",
+          "name": "Too many sessions error",
+          "originalRequest": {
+            "url": {
+              "path": [
+                "customers",
+                ":CUSTOMER_ID",
+                "cards",
+                "session"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) The ConvesioPay ID of the customer",
+                    "type": "text/plain"
+                  },
+                  "type": "any",
+                  "value": "1a234b567c89d",
+                  "key": "CUSTOMER_ID"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Invalid request. Too many sessions active for this customer\"\n}",
+          "cookie": [],
+          "_postman_previewlanguage": "json"
+        }
+      ],
+      "event": [],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.convesiopay.com/v1",
+      "type": "string"
+    },
+    {
+      "key": "secretKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "basicAuthUsername",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "basicAuthPassword",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
