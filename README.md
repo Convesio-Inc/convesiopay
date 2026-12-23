@@ -36,6 +36,24 @@ This repository contains **official developer resources** for the ConvesioPay AP
 |-----|-------------|------|
 | **Checkout API** | Full payment integration — accept cards, wallets, and alternative payment methods | [Docs](https://docs.convesiopay.com/convesiopay-payment-checkout-integration-api) · [`checkout/openapi_spec.json`](./checkout/openapi_spec.json) |
 | **Payment Links API** | No-code payment collection — generate shareable payment links instantly | [Docs](https://docs.convesiopay.com/convesiopay-payment-links-integration-api) |
+| **Platform API** | Onboard and manage sub-merchants from your own product | [Docs](https://docs.convesiopay.com/convesiopay-for-platforms-api) · [`platform/openapi_spec.json`](./platform/openapi_spec.json) |
+
+---
+
+## SDKs and Starters
+
+The official JavaScript/TypeScript SDK is published on npm as [`@convesio/pay`](https://www.npmjs.com/package/@convesio/pay) (Apache-2.0, server-side only):
+
+```bash
+npm install @convesio/pay
+```
+
+| Resource | Description |
+| --- | --- |
+| [Next.js Starter](./starters/nextjs-checkout) | Checkout example built with Next.js; the SDK is called from a server route handler |
+| [React Starter](./starters/react-checkout) | Checkout example built with React plus a small Node server that holds the secret key |
+
+Both starters create a payment link on their own server and redirect the customer to hosted payment, so no secret key ever reaches the browser. See each starter's README to run it.
 
 ---
 
@@ -76,7 +94,7 @@ https://raw.githubusercontent.com/Convesio-Inc/convesiopay/refs/heads/main/check
 2. Paste the raw spec URL above
 3. Postman will generate a full collection with all endpoints, parameters, and examples
 
-> A pre-built Postman Collection is coming soon — [watch this repo](#) to be notified.
+> Prefer a ready-made collection? Import [`checkout/postman_collection.json`](./checkout/postman_collection.json) from this repo instead of generating one.
 
 ### Cursor / AI Coding Tools
 
@@ -108,10 +126,10 @@ npx @openapitools/openapi-generator-cli generate \
 |----------|--------|-------------|
 | [Developer Hub](https://docs.convesiopay.com) | ✅ Live | Full API reference and guides |
 | OpenAPI Spec (Checkout API) | ✅ Live | This repository |
-| Postman Collection | 🔜 Coming Soon | Pre-built collection for all endpoints |
-| JavaScript / TypeScript SDK | 🔜 Coming Soon | Official npm package |
-| Next.js Starter App | 🔜 Coming Soon | Full integration example with Next.js |
-| React.js Starter App | 🔜 Coming Soon | Lightweight React integration example |
+| [Postman Collection](./checkout/postman_collection.json) | ✅ Live | Pre-built collection for all endpoints |
+| [JavaScript / TypeScript SDK](https://www.npmjs.com/package/@convesio/pay) | ✅ Live | Official `@convesio/pay` npm package (Apache-2.0) |
+| [Next.js Starter App](./starters/nextjs-checkout) | ✅ Live | Full integration example with Next.js |
+| [React.js Starter App](./starters/react-checkout) | ✅ Live | Lightweight React integration example |
 
 ---
 
